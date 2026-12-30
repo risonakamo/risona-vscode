@@ -1,0 +1,86 @@
+{
+	// Place your snippets for typescriptreact here. Each snippet is defined under a snippet name and has a prefix, body and
+	// description. The prefix is what is used to trigger the snippet and the body will be expanded and inserted. Possible variables are:
+	// $1, $2 for tab stops, $0 for the final cursor position, and ${1:label}, ${2:another} for placeholders. Placeholders with the
+	// same ids are connected.
+	// Example:
+	// "Print to console": {
+	// 	"prefix": "log",
+	// 	"body": [
+	// 		"console.log('$1');",
+	// 		"$2"
+	// 	],
+	// 	"description": "Log output to console"
+	// }
+	"react component":{
+		"prefix":"nrc",
+		"body":[
+			"import \"./$TM_FILENAME_BASE.less\";",
+			"",
+			"interface ${ComponentName}Props",
+			"{",
+			"",
+			"}",
+			"",
+			"export function ${ComponentName}(props:${ComponentName}Props):JSX.Element",
+			"{",
+			"  return <div className=\"$TM_FILENAME_BASE\">${ComponentHtml}</div>;",
+			"}"
+		],
+		"description":"template for new react component",
+	},
+	"react page":{
+		"prefix":"nrp",
+		"body":[
+			"import {createRoot} from \"react-dom/client\";",
+			"",
+			"import \"./$TM_FILENAME_BASE.less\";",
+			"",
+			"function ${1:PageName}Index():JSX.Element",
+			"{",
+			"  return <>",
+			"    $2",
+			"  </>;",
+			"}",
+			"",
+			"function main()",
+			"{",
+			"  createRoot(document.querySelector(\"main\")!).render(<${1:PageName}Index/>);",
+			"}",
+			"",
+			"window.onload=main;"
+		],
+		"description": "template for new react page"
+	},
+	"doc_comment":{
+		"prefix":"docc",
+		"body":[
+			"/** $1 */"
+		],
+		"description": "start a doc comment"
+	},
+	"storybook_story":{
+		"prefix":"story",
+		"description": "storybook story",
+		"body":[
+			"import type {Meta,StoryObj} from \"@storybook/react\";",
+			"",
+			"import {${ComponentName}} from \"components/${ComponentString}/${ComponentString}\";",
+			"",
+			"type Story=StoryObj<typeof ${ComponentName}>;",
+			"",
+			"const meta:Meta<typeof ${ComponentName}>={",
+			"  title:\"${ComponentTitle}\",",
+			"  component:${ComponentName},",
+			"  args:{",
+			"",
+			"  }",
+			"};",
+			"export default meta;",
+			"",
+			"export const normal:Story={",
+			"",
+			"};",
+		]
+	}
+}
