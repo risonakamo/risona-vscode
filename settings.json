@@ -745,6 +745,8 @@
             "scrollbarSlider.activeBackground": "#ffd6d6bb",
             "sideBarSectionHeader.foreground": "#e9d3d3",
             "diffEditor.insertedTextBackground": "#ffffff00",
+            "diffEditorOverview.insertedForeground": "#82be8abf",
+            "diffEditorOverview.removedForeground": "#e07373bf"
         },
 
         // ---- GLOBALS ----
